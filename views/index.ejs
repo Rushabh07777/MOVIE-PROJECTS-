@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MOVIE PROJECT</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>📚 Add Movie </h1>
+  <a href="/add" class="btn">➕ Add Movie</a>
+  <div class="book-container">
+    <% books.forEach(book => { %>
+      <div class="card">
+        <img src="<%= book.image %>" alt="<%= book.title %>">
+        <h2><%= book.title %></h2>
+        <p><b>Author:</b> <%= book.author %></p>
+      
+        <p><%= book.description %></p>
+        <a href="/edit/<%= book._id %>" class="btn">✏️ Edit</a>
+        <a href="/delete/<%= book._id %>" class="btn delete">🗑️ Delete</a>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>
